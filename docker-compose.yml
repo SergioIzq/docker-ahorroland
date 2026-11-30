@@ -8,7 +8,7 @@ services:
     image: mysql:8.0-oracle  # Oracle Linux (más ligera que Debian)
     restart: always
     ports:
-      - "3307:3306"  # Expuesto para desarrollo local
+      - "127.0.0.1:3307:3306"  # Solo localhost: acceso remoto vía túnel SSH
     volumes:
       - db-data:/var/lib/mysql
     networks:
@@ -31,7 +31,7 @@ services:
     image: phpmyadmin:5.2-apache  # Versión específica más ligera
     restart: always
     ports:
-      - "8082:80"  # Cambiado de 8081 a 8082 (puerto libre)
+      - "127.0.0.1:8082:80"  # Solo localhost; acceso público vía Cloudflare Access
     environment:
       - PMA_HOST=db
       - PMA_PORT=3306
